@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>فَوْتَرَة - المتجر والسلة</title>
+  <title>فَوْتَرَة - نظام الفوترة الجزائري</title>
   <style>
-    /* جميع الأنماط السابقة مع إضافة أنماط السلة المحسّنة */
+    /* جميع الأنماط السابقة مع تحسين لون المدفوع */
     @font-face {
       font-family: "Optimistic";
       font-style: normal;
@@ -215,6 +215,9 @@
       .edit-badge {
         display: none !important;
       }
+      .print-paid-remaining {
+        display: block !important;
+      }
     }
 
     @media (max-width: 480px) {
@@ -325,6 +328,11 @@
       .cart-item .ci-qty {
         width: 50px !important;
         height: 30px !important;
+      }
+      .paid-input {
+        width: 100px !important;
+        font-size: 0.9rem !important;
+        height: 34px !important;
       }
     }
     @media (min-width: 481px) and (max-width: 768px) {
@@ -1239,6 +1247,50 @@
       opacity: 0.5;
     }
     /* نهاية أنماط السلة */
+
+    /* ====== أنماط المدفوع والباقي (محسّنة) ====== */
+    .paid-remaining-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    /* تحسين حقل المبلغ المدفوع: لون أسود واضح، خلفية بيضاء في الوضع الفاتح، داكنة في الوضع الداكن */
+    .paid-input {
+      width: 150px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 0 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #000000 !important; /* أسود واضح */
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .paid-input:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+    }
+    .dark .paid-input {
+      background: #0f172a;
+      border-color: #475569;
+      color: #ffffff !important; /* في الوضع الداكن يصبح أبيض للتباين */
+    }
+    .dark .paid-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+    .remaining-amount {
+      font-weight: 900;
+      color: #0ea5e9;
+      font-size: 1.1rem;
+    }
+    .remaining-amount.negative {
+      color: #ef4444;
+    }
+    /* نهاية أنماط المدفوع */
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1424,9 +1476,9 @@
           </div>
           <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div class="overflow-x-auto table-wrap">
-              <table class="w-full text-sm min-w-[950px]">
+              <table class="w-full text-sm min-w-[1000px]">
                 <thead class="bg-slate-50 dark:bg-slate-800/50"><tr class="text-right text-slate-500">
-                  <th class="p-3">رقم الفاتورة</th><th class="p-3">العميل</th><th class="p-3">التاريخ</th><th class="p-3">HT</th><th class="p-3">TVA</th><th class="p-3">المجموع الكلي</th><th class="p-3">الحالة</th><th class="p-3">إجراءات</th>
+                  <th class="p-3">رقم الفاتورة</th><th class="p-3">العميل</th><th class="p-3">التاريخ</th><th class="p-3">HT</th><th class="p-3">TVA</th><th class="p-3">المجموع الكلي</th><th class="p-3">المدفوع</th><th class="p-3">الباقي</th><th class="p-3">الحالة</th><th class="p-3">إجراءات</th>
                 </tr></thead>
                 <tbody id="invoices-table"></tbody>
               </table>
@@ -1506,6 +1558,7 @@
                   <input id="inv-date" type="date" class="w-full h-11 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
                 </div>
               </div>
+              <!-- items -->
               <div class="overflow-x-auto -mx-1 px-1 table-wrap">
                 <table class="w-full text-sm min-w-[720px]">
                   <thead><tr class="text-slate-500 border-b dark:border-slate-800"><th class="text-right py-2 w-[40%]">المنتج</th><th class="text-right py-2">الكمية</th><th class="text-right py-2">السعر HT</th><th class="text-right py-2">TVA%</th><th class="text-right py-2">تخفيض%</th><th class="text-right py-2">المجموع</th><th></th></tr></thead>
@@ -1523,6 +1576,15 @@
                   <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800"><span>TVA</span><b id="sum-tva">0.00 دج</b></div>
                   <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800"><span>الطابع</span><b id="sum-timbre">0.00 دج</b></div>
                   <div class="flex justify-between p-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-extrabold text-base"><span>المجموع الكلي</span><b id="sum-ttc">0.00 دج</b></div>
+                  <!-- المدفوع والباقي -->
+                  <div class="flex justify-between items-center p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
+                    <span>المبلغ المدفوع</span>
+                    <input type="number" id="paid-amount" class="paid-input" value="0" step="0.01" min="0">
+                  </div>
+                  <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
+                    <span>الباقي</span>
+                    <b id="remaining-amount" class="remaining-amount">0.00 دج</b>
+                  </div>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 mt-5">
@@ -1535,6 +1597,7 @@
                 </select>
               </div>
             </div>
+            <!-- side products -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 h-fit sticky top-[88px]">
               <div class="flex items-center gap-2 mb-3">
                 <div class="flex-1 flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 h-11">
@@ -1828,7 +1891,6 @@
       } catch (e) {}
     }
 
-    // دالة تفريغ السلة
     function clearCart() {
       if (cart.length === 0) {
         showToast('السلة فارغة بالفعل', 'warning');
@@ -1838,7 +1900,6 @@
         cart = [];
         saveCart();
         updateCartBadge();
-        // إذا كان المودال مفتوحاً نعيد رسمه
         const modal = $('#modal');
         if (!modal.classList.contains('hidden')) {
           renderCartModal();
@@ -1862,27 +1923,34 @@
               enableOverdue: true, enableNewInvoice: true, enableSystem: true };
           }
           let needSave = false;
+          for (const inv of state.invoices) {
+            if (inv.paidAmount === undefined) {
+              inv.paidAmount = 0;
+              needSave = true;
+            }
+          }
+          let needSaveImages = false;
           for (const p of state.products) {
             if (p.image && p.image.startsWith('data:') && !p.imageId) {
               p.imageId = 'p' + p.id;
               await dbPut(IMAGE_STORE, p.imageId, p.image);
               p.image = '';
-              needSave = true;
+              needSaveImages = true;
             }
           }
           if (state.company.logo && !state.company.logoId) {
             state.company.logoId = 'logo';
             await dbPut(IMAGE_STORE, 'logo', state.company.logo);
             state.company.logo = '';
-            needSave = true;
+            needSaveImages = true;
           }
           if (state.company.stamp && !state.company.stampId) {
             state.company.stampId = 'stamp';
             await dbPut(IMAGE_STORE, 'stamp', state.company.stamp);
             state.company.stamp = '';
-            needSave = true;
+            needSaveImages = true;
           }
-          if (needSave) await saveState();
+          if (needSave || needSaveImages) await saveState();
           return state;
         }
       } catch (e) { console.warn('فشل تحميل الحالة من IndexedDB', e); }
@@ -1898,6 +1966,9 @@
           if (!state.notifications.settings) {
             state.notifications.settings = { lowStockThreshold: 5, overdueDays: 30, enableLowStock: true,
               enableOverdue: true, enableNewInvoice: true, enableSystem: true };
+          }
+          for (const inv of state.invoices) {
+            if (inv.paidAmount === undefined) inv.paidAmount = 0;
           }
           for (const p of state.products) {
             if (p.image && p.image.startsWith('data:')) {
@@ -2266,6 +2337,7 @@
       if (state.counters.inv) $('#inv-number').value = 'FA-' + state.counters.inv;
       $('#inv-items').innerHTML = '';
       addItemRow();
+      $('#paid-amount').value = 0;
       calcTotals();
       renderCustomers();
     }
@@ -2607,7 +2679,7 @@
     }
 
     // ================================================================
-    //  INVOICES LIST
+    //  INVOICES LIST (مع عرض المدفوع والباقي)
     // ================================================================
     function renderInvoices() {
       const f = $('#filter-status').value;
@@ -2617,6 +2689,8 @@
         else if (i.status === 'غير مدفوعة') rowClass = 'row-unpaid';
         else if (i.status === 'ملغاة') rowClass = 'row-cancelled';
         const statusOptions = ['غير مدفوعة', 'مدفوعة', 'ملغاة'];
+        const paid = i.paidAmount || 0;
+        const remaining = i.totals.ttc - paid;
         return `
           <tr class="invoice-row ${rowClass} border-b dark:border-slate-800 transition">
             <td class="p-3 font-mono">${i.number}</td>
@@ -2625,6 +2699,8 @@
             <td class="p-3">${money(i.totals.ht)}</td>
             <td class="p-3">${money(i.totals.tva)}</td>
             <td class="p-3 font-bold">${money(i.totals.ttc)}</td>
+            <td class="p-3">${money(paid)}</td>
+            <td class="p-3 ${remaining < 0 ? 'text-rose-600' : ''}">${money(remaining)}</td>
             <td class="p-3">
               <select class="status-select" data-invoice-id="${i.id}" onchange="updateInvoiceStatus('${i.id}', this.value)">
                 ${statusOptions.map(s => `<option value="${s}" ${i.status === s ? 'selected' : ''}>${s}</option>`).join('')}
@@ -2634,7 +2710,7 @@
           </tr>
         `;
       }).join('');
-      $('#invoices-table').innerHTML = rows || '<tr><td colspan=8 class="p-6 text-center text-slate-500">لا توجد فواتير</td></tr>';
+      $('#invoices-table').innerHTML = rows || '<tr><td colspan=10 class="p-6 text-center text-slate-500">لا توجد فواتير</td></tr>';
     }
 
     $('#filter-status').onchange = renderInvoices;
@@ -2673,7 +2749,7 @@
     }
 
     // ================================================================
-    //  POS
+    //  POS (مع دمج المدفوع)
     // ================================================================
     let posInitialized = false;
 
@@ -2693,6 +2769,7 @@
         }
         $('#inv-notes').value = editData.notes || '';
         $('#inv-status').value = editData.status || 'غير مدفوعة';
+        $('#paid-amount').value = editData.paidAmount || 0;
         $('#inv-items').innerHTML = '';
         editData.items.forEach(it => {
           const prod = state.products.find(p => p.id === it.productId);
@@ -2733,6 +2810,7 @@
               if (data.date) $('#inv-date').value = data.date;
               if (data.notes) $('#inv-notes').value = data.notes;
               if (data.status) $('#inv-status').value = data.status;
+              if (data.paidAmount !== undefined) $('#paid-amount').value = data.paidAmount;
               data.items.forEach(it => addItemRow(it));
               calcTotals();
               localStorage.removeItem(DRAFT_KEY);
@@ -2749,6 +2827,7 @@
       $('#inv-customer').value = state.customers[0]?.id || '';
       $('#inv-items').innerHTML = '';
       addItemRow();
+      $('#paid-amount').value = 0;
       calcTotals();
       $('#inv-notes').value = '';
       $('#inv-status').value = 'غير مدفوعة';
@@ -2819,6 +2898,7 @@
       }
     });
 
+    // ===== حساب المجاميع مع الباقي =====
     function calcTotals() {
       let ht = 0,
         tva = 0;
@@ -2844,9 +2924,27 @@
       $('#sum-tva').textContent = money(tva);
       $('#sum-timbre').textContent = money(timbre);
       $('#sum-ttc').textContent = money(ttc);
-      return { ht, tva, timbre, ttc };
+
+      // حساب الباقي بناءً على المبلغ المدفوع
+      const paid = +$('#paid-amount').value || 0;
+      const remaining = ttc - paid;
+      const remEl = $('#remaining-amount');
+      remEl.textContent = money(remaining);
+      if (remaining < 0) {
+        remEl.classList.add('negative');
+      } else {
+        remEl.classList.remove('negative');
+      }
+      return { ht, tva, timbre, ttc, paid, remaining };
     }
 
+    // ربط حدث تغيير المدفوع
+    $('#paid-amount').addEventListener('input', function() {
+      calcTotals();
+      autoSaveDraft();
+    });
+
+    // ===== الحفظ التلقائي للمسودة (مع تضمين المدفوع) =====
     let draftTimeout = null;
 
     function autoSaveDraft() {
@@ -2863,15 +2961,21 @@
             remise: +tr.querySelector('.item-rem').value
           }));
           if (items.length === 0) { localStorage.removeItem(DRAFT_KEY); return; }
-          const draft = { customerId: $('#inv-customer').value, date: $('#inv-date').value, notes: $('#inv-notes')
-              .value, status: $('#inv-status').value, items };
+          const draft = {
+            customerId: $('#inv-customer').value,
+            date: $('#inv-date').value,
+            notes: $('#inv-notes').value,
+            status: $('#inv-status').value,
+            paidAmount: +$('#paid-amount').value || 0,
+            items
+          };
           localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         } catch (e) {}
       }, 500);
     }
 
     // ================================================================
-    //  SAVE INVOICE
+    //  SAVE INVOICE (مع حفظ المدفوع)
     // ================================================================
     $('#save-invoice').onclick = async () => {
       const totals = calcTotals();
@@ -2900,6 +3004,7 @@
         customer: cust,
         items: items,
         totals: totals,
+        paidAmount: +$('#paid-amount').value || 0,
         notes: $('#inv-notes').value,
         status: $('#inv-status').value,
         company: { ...state.company }
@@ -2938,7 +3043,7 @@
     };
 
     // ================================================================
-    //  PRINT
+    //  PRINT (مع عرض المدفوع والباقي)
     // ================================================================
     $('#print-invoice').onclick = () => {
       const inv = collectCurrentInvoice();
@@ -2977,6 +3082,7 @@
         customer: cust || state.customers[0],
         items,
         totals,
+        paidAmount: +$('#paid-amount').value || 0,
         notes: $('#inv-notes').value,
         status: $('#inv-status').value,
         company: { ...state.company }
@@ -3025,6 +3131,8 @@
       });
 
       const totals = showTotals ? inv.totals : null;
+      const paid = inv.paidAmount || 0;
+      const remaining = totals ? (totals.ttc - paid) : null;
 
       $('#print-area').classList.remove('hidden');
 
@@ -3107,8 +3215,15 @@
             <div style="display:flex;justify-content:space-between;font-size:14px;color:#000;padding:4px 0;border-bottom:1px solid #ddd;">
               <span style="font-weight:700;">الطابع</span><span style="font-weight:700;">${totals.timbre.toFixed(2)} دج</span>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;color:#000;padding:8px 0;margin-top:4px;background:#e0e0e0;border-radius:4px;padding:8px 12px;border:2px solid #000;">
-              <span>المجموع الكلي</span><span>${totals.ttc.toFixed(2)} دج</span>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:#000;padding:4px 0;border-bottom:1px solid #ddd;">
+              <span style="font-weight:700;">المجموع الكلي</span><span style="font-weight:700;">${totals.ttc.toFixed(2)} دج</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:#000;padding:4px 0;border-bottom:1px solid #ddd;">
+              <span style="font-weight:700;">المدفوع</span><span style="font-weight:700;">${paid.toFixed(2)} دج</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:#000;padding:8px 0;margin-top:4px;background:#e0e0e0;border-radius:4px;padding:8px 12px;border:2px solid #000;">
+              <span>الباقي</span>
+              <span style="${remaining < 0 ? 'color:#ef4444;' : ''}">${remaining.toFixed(2)} دج</span>
             </div>
           </div>
         </div>`;
@@ -3304,6 +3419,9 @@
             await saveImage('stamp', data.company.stamp);
             data.company.stamp = '';
           }
+          for (const inv of data.invoices) {
+            if (inv.paidAmount === undefined) inv.paidAmount = 0;
+          }
           state = data;
           await saveState();
           localStorage.removeItem(DRAFT_KEY);
@@ -3427,7 +3545,7 @@
     };
 
     // ================================================================
-    //  CART FUNCTIONS (مع تحسين عرض السلة)
+    //  CART FUNCTIONS
     // ================================================================
     function addToCart(productId, qty) {
       const prod = state.products.find(p => p.id === productId);
@@ -3482,7 +3600,7 @@
     }
 
     // ================================================================
-    //  CART MODAL (عرض محسّن واحترافي)
+    //  CART MODAL
     // ================================================================
     function renderCartModal() {
       const modal = $('#modal');
@@ -3537,7 +3655,6 @@
       body.innerHTML = html;
       showModal(true);
 
-      // ربط الأحداث
       body.querySelectorAll('.ci-qty').forEach(inp => {
         inp.addEventListener('change', function() {
           const id = +this.dataset.id;
@@ -3545,7 +3662,6 @@
           updateCartQty(id, val);
         });
         inp.addEventListener('input', function() {
-          // منع القيم السالبة
           if (this.value < 1) this.value = 1;
           const max = +this.max || 999;
           if (this.value > max) this.value = max;
@@ -3668,6 +3784,7 @@
         customer: customer,
         items: items,
         totals: { ht, tva, timbre, ttc },
+        paidAmount: 0,
         notes: 'فاتورة من المتجر',
         status: 'غير مدفوعة',
         company: { ...state.company }
