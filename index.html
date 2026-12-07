@@ -1291,6 +1291,68 @@
       color: #ef4444;
     }
     /* نهاية تحسينات المدفوع */
+
+    /* ===== تخصيص الواجهة: القائمة الجانبية والكثافة ===== */
+    :root { --sb-w: 270px; --sb-bar-h: 60px; }
+    #app-shell { display: flex; min-height: 100vh; }
+    html[data-sb-pos="left"] #app-shell { flex-direction: row-reverse; }
+    html[data-sb-pos="top"] #app-shell { flex-direction: column; }
+    html[data-sb-pos="bottom"] #app-shell { flex-direction: column-reverse; }
+    #sidebar { display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; z-index: 45;
+      border: 0 solid #e2e8f0; transition: width .25s ease, transform .25s ease; }
+    .dark #sidebar { border-color: #1e293b; }
+    #sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 44; }
+    /* جانبية ثابتة */
+    html:not(.sb-drawer):not([data-sb-pos="top"]):not([data-sb-pos="bottom"]) #sidebar { position: sticky; top: 0; height: 100vh; width: var(--sb-w); }
+    html:not(.sb-drawer)[data-sb-pos="right"] #sidebar { border-left-width: 1px; }
+    html:not(.sb-drawer)[data-sb-pos="left"] #sidebar { border-right-width: 1px; }
+    html:not(.sb-drawer)[data-sb-mode="mini"]:not([data-sb-pos="top"]):not([data-sb-pos="bottom"]) #sidebar { width: 76px; }
+    /* أيقونات فقط */
+    html:not(.sb-drawer)[data-sb-mode="mini"] .nav-label,
+    html:not(.sb-drawer)[data-sb-mode="mini"] .sb-brand-text,
+    html:not(.sb-drawer)[data-sb-mode="mini"] .sb-extra { display: none; }
+    html:not(.sb-drawer)[data-sb-mode="mini"] #sidebar .nav-btn { justify-content: center; padding-inline: 0; }
+    html:not(.sb-drawer)[data-sb-mode="mini"] #sidebar .sb-brand { justify-content: center; padding-inline: 0; }
+    /* شريط أعلى / أسفل */
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar,
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar { position: sticky; width: 100%; height: var(--sb-bar-h);
+      flex-direction: row; align-items: center; gap: .5rem; padding-inline: .75rem; }
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar { top: 0; border-bottom-width: 1px; }
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar { bottom: 0; border-top-width: 1px; }
+    html:not(.sb-drawer)[data-sb-pos="top"] #topbar { top: var(--sb-bar-h); }
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar .sb-brand,
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar .sb-brand { height: auto; padding: 0; border: 0; }
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar .sb-extra,
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar .sb-extra { display: none; }
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar .sb-nav,
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar .sb-nav { display: flex; flex-direction: row; flex: 1; padding: 0; overflow-x: auto; overflow-y: hidden; }
+    html:not(.sb-drawer)[data-sb-pos="top"] #sidebar .nav-btn,
+    html:not(.sb-drawer)[data-sb-pos="bottom"] #sidebar .nav-btn { width: auto; white-space: nowrap; margin: 0 !important; padding: .5rem .85rem; }
+    /* درج منزلق (جوال أو وضع مخفي) */
+    html.sb-drawer #sidebar { position: fixed; top: 0; bottom: 0; right: 0; height: 100vh; width: min(var(--sb-w), 86vw);
+      transform: translateX(100%); box-shadow: -12px 0 40px rgba(0,0,0,.18); }
+    html.sb-drawer[data-sb-pos="left"] #sidebar { right: auto; left: 0; transform: translateX(-100%); box-shadow: 12px 0 40px rgba(0,0,0,.18); }
+    html.sb-drawer.sb-open #sidebar { transform: none; }
+    html.sb-drawer.sb-open #sb-backdrop { display: block; }
+    /* كثافة القوائم والجداول */
+    html[data-density="compact"] .table-wrap td, html[data-density="compact"] .table-wrap th { padding-top: .2rem !important; padding-bottom: .2rem !important; font-size: .78rem; }
+    html[data-density="compact"] .table-wrap select, html[data-density="compact"] .table-wrap input { height: 1.9rem !important; }
+    html[data-density="compact"] #sidebar .nav-btn { padding-top: .4rem; padding-bottom: .4rem; }
+    html[data-density="comfortable"] .table-wrap td, html[data-density="comfortable"] .table-wrap th { padding-top: .8rem !important; padding-bottom: .8rem !important; }
+    html[data-density="comfortable"] .table-wrap select, html[data-density="comfortable"] .table-wrap input { height: 2.6rem !important; }
+    html[data-density="comfortable"] #sidebar .nav-btn { padding-top: .9rem; padding-bottom: .9rem; }
+    html[data-cols="3"] #product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html[data-cols="4"] #product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* لوحة التخصيص */
+    .ui-seg { display: flex; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 12px; }
+    .dark .ui-seg { background: #1e293b; }
+    .ui-seg button { flex: 1; padding: 6px 4px; border-radius: 9px; font-size: 12px; font-weight: 700; }
+    .ui-seg button.ui-on { background: #0284c7; color: #fff; }
+    /* السعر */
+    .item-price.price-custom { border-color: #f59e0b !important; background: #fffbeb !important; }
+    .dark .item-price.price-custom { background: #451a03 !important; }
+    .price-flash { animation: pflash .7s ease-out; }
+    @keyframes pflash { from { background: #bae6fd; } to { } }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1302,42 +1364,43 @@
 
   <div id="toast-container" class="toast-container"></div>
 
-  <div class="flex min-h-screen">
-    <!-- Sidebar Desktop -->
-    <aside id="sidebar" class="hidden lg:flex w-[270px] shrink-0 flex-col border-l border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 glass sticky top-0 h-screen">
-      <div class="h-[72px] flex items-center gap-3 px-5 border-b border-slate-200 dark:border-slate-800">
+  <div id="sb-backdrop"></div>
+  <div id="app-shell">
+    <!-- القائمة الجانبية: ثابتة / أيقونات / درج منزلق / أعلى / أسفل -->
+    <aside id="sidebar" class="bg-white/80 dark:bg-slate-900/80 glass">
+      <div class="sb-brand h-[72px] flex items-center gap-3 px-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <div class="w-10 h-10 rounded-2xl bg-sky-600 flex items-center justify-center text-white shadow-lg shadow-sky-600/20">
           <i class="fa-solid fa-file-invoice"></i>
         </div>
-        <div>
+        <div class="sb-brand-text">
           <h1 class="font-extrabold text-lg leading-none">فَوْتَرَة</h1>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">الإصدار الجزائري v5.0</p>
         </div>
       </div>
-      <nav class="p-3 space-y-1.5 overflow-y-auto">
-        <button data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-300 font-bold">
-          <i class="fa-solid fa-chart-pie w-5"></i> لوحة التحكم
+      <nav class="sb-nav p-3 space-y-1.5 overflow-y-auto">
+        <button data-page="dashboard" title="لوحة التحكم" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-300 font-bold">
+          <i class="fa-solid fa-chart-pie w-5"></i> <span class="nav-label">لوحة التحكم</span>
         </button>
-        <button data-page="invoices" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-file-invoice-dollar w-5"></i> الفواتير
+        <button data-page="invoices" title="الفواتير" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-file-invoice-dollar w-5"></i> <span class="nav-label">الفواتير</span>
         </button>
-        <button data-page="products" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-box w-5"></i> المنتجات والمخزون
+        <button data-page="products" title="المنتجات والمخزون" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-box w-5"></i> <span class="nav-label">المنتجات والمخزون</span>
         </button>
-        <button data-page="customers" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-users w-5"></i> العملاء والموردون
+        <button data-page="customers" title="العملاء والموردون" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-users w-5"></i> <span class="nav-label">العملاء والموردون</span>
         </button>
-        <button data-page="pos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-cash-register w-5"></i> نقطة البيع
+        <button data-page="pos" title="نقطة البيع" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-cash-register w-5"></i> <span class="nav-label">نقطة البيع</span>
         </button>
-        <button data-page="store" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-store w-5"></i> المتجر
+        <button data-page="store" title="المتجر" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-store w-5"></i> <span class="nav-label">المتجر</span>
         </button>
-        <button data-page="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-          <i class="fa-solid fa-gear w-5"></i> الإعدادات
+        <button data-page="settings" title="الإعدادات" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+          <i class="fa-solid fa-gear w-5"></i> <span class="nav-label">الإعدادات</span>
         </button>
       </nav>
-      <div class="mt-auto p-4">
+      <div class="sb-extra mt-auto p-4">
         <div class="rounded-2xl p-4 bg-gradient-to-br from-sky-600 to-indigo-600 text-white shadow-xl">
           <p class="text-sm font-bold">النسخ الاحتياطي</p>
           <p class="text-xs opacity-90 mt-1">احفظ بياناتك في ملف JSON</p>
@@ -1352,9 +1415,9 @@
     <!-- Main -->
     <div class="flex-1 min-w-0 flex flex-col">
       <!-- Topbar -->
-      <header class="h-[72px] sticky top-0 z-30 bg-white/70 dark:bg-slate-900/70 glass border-b border-slate-200 dark:border-slate-800">
+      <header id="topbar" class="h-[72px] sticky top-0 z-30 bg-white/70 dark:bg-slate-900/70 glass border-b border-slate-200 dark:border-slate-800">
         <div class="h-full flex items-center gap-2 px-3 sm:px-5">
-          <button id="btn-menu" class="lg:hidden w-10 h-10 grid place-items-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="القائمة الجانبية">
+          <button id="btn-menu" class="w-10 h-10 grid place-items-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="القائمة الجانبية">
             <i class="fa-solid fa-bars"></i>
           </button>
           <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 h-11 w-[280px] max-w-[45vw]">
@@ -1383,6 +1446,8 @@
               </div>
               <div class="notif-list" id="notif-list"></div>
             </div>
+            <button id="btn-ui" class="h-11 w-11 grid place-items-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="تخصيص الواجهة" aria-expanded="false"><i class="fa-solid fa-sliders"></i></button>
+            <div id="ui-panel" class="hidden fixed left-3 w-[320px] max-w-[92vw] max-h-[80vh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-4 space-y-4 z-[55] text-sm animate-in"></div>
             <button id="btn-scan" class="h-11 px-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold text-sm flex items-center gap-2" aria-label="ماسح QR">
               <i class="fa-solid fa-qrcode"></i> <span class="hidden sm:inline">ماسح QR</span>
             </button>
@@ -2308,7 +2373,81 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    $('#btn-menu').onclick = () => $('#sidebar').classList.toggle('hidden');
+    // ================================================================
+    //  UI LAYOUT CONTROLS (موضع/وضع/عرض القائمة + حجم الواجهة والقوائم)
+    // ================================================================
+    const UI_KEY = 'fawtara_ui';
+    const UI_DEFAULT = { pos: 'right', mode: 'full', w: 270, scale: 100, density: 'normal', cols: '2' };
+    let ui = { ...UI_DEFAULT };
+    try { ui = { ...UI_DEFAULT, ...JSON.parse(localStorage.getItem(UI_KEY) || '{}') }; } catch (e) {}
+    const UI_GROUPS = [
+      { k: 'pos', t: 'موضع القائمة', o: [['right', 'يمين'], ['left', 'يسار'], ['top', 'أعلى'], ['bottom', 'أسفل']] },
+      { k: 'mode', t: 'وضع القائمة', o: [['full', 'ظاهرة'], ['mini', 'أيقونات'], ['hidden', 'مخفية']] },
+      { k: 'density', t: 'حجم القوائم والجداول', o: [['compact', 'مضغوط'], ['normal', 'عادي'], ['comfortable', 'مريح']] },
+      { k: 'cols', t: 'أعمدة المنتجات في الفاتورة', o: [['2', '2'], ['3', '3'], ['4', '4']] }
+    ];
+    const mqMobile = window.matchMedia('(max-width:1023px)');
+    const isDrawer = () => mqMobile.matches || ui.mode === 'hidden';
+
+    function setDrawer(open) { document.documentElement.classList.toggle('sb-open', open && isDrawer()); }
+
+    function applyUI() {
+      const r = document.documentElement;
+      r.dataset.sbPos = ui.pos; r.dataset.sbMode = ui.mode; r.dataset.density = ui.density; r.dataset.cols = ui.cols;
+      r.style.setProperty('--sb-w', ui.w + 'px');
+      r.style.fontSize = ui.scale + '%';
+      r.classList.toggle('sb-drawer', isDrawer());
+      if (!isDrawer()) r.classList.remove('sb-open');
+      $$('#ui-panel [data-ui]').forEach(b => b.classList.toggle('ui-on', String(ui[b.dataset.ui]) === b.dataset.val));
+      const w = $('#ui-w'), sc = $('#ui-scale');
+      if (w) { w.value = ui.w; $('#ui-w-val').textContent = ui.w + 'px'; }
+      if (sc) { sc.value = ui.scale; $('#ui-scale-val').textContent = ui.scale + '%'; }
+    }
+    function setUI(k, v) {
+      ui[k] = v;
+      try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) {}
+      applyUI();
+    }
+
+    (function buildUIPanel() {
+      const range = (id, label, min, max, step) => `
+        <div><div class="flex justify-between text-xs mb-1"><span class="font-bold">${label}</span><span id="${id}-val" class="text-slate-500"></span></div>
+        <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" class="w-full accent-sky-600"></div>`;
+      $('#ui-panel').innerHTML = `
+        <div class="flex items-center justify-between"><b>تخصيص الواجهة</b><button id="ui-reset" class="text-xs text-sky-600 font-bold">إعادة الضبط</button></div>
+        ${UI_GROUPS.map(g => `<div><p class="text-xs font-bold mb-1.5">${g.t}</p><div class="ui-seg">${g.o.map(o => `<button data-ui="${g.k}" data-val="${o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}
+        ${range('ui-w', 'عرض القائمة الجانبية', 200, 340, 10)}
+        ${range('ui-scale', 'حجم الواجهة والخط', 85, 125, 5)}`;
+      $('#ui-panel').addEventListener('click', e => {
+        const b = e.target.closest('[data-ui]');
+        if (b) { setUI(b.dataset.ui, b.dataset.val); if (b.dataset.ui !== 'mode') setDrawer(false); }
+        if (e.target.id === 'ui-reset') { ui = { ...UI_DEFAULT }; setUI('pos', 'right'); }
+      });
+      $('#ui-w').addEventListener('input', e => setUI('w', +e.target.value));
+      $('#ui-scale').addEventListener('input', e => setUI('scale', +e.target.value));
+    })();
+
+    $('#btn-ui').onclick = e => {
+      e.stopPropagation();
+      const p = $('#ui-panel');
+      p.style.top = ($('#topbar').getBoundingClientRect().bottom + 8) + 'px';
+      const open = p.classList.toggle('hidden') === false;
+      $('#btn-ui').setAttribute('aria-expanded', open);
+    };
+    document.addEventListener('click', e => {
+      const p = $('#ui-panel');
+      if (!p.classList.contains('hidden') && !p.contains(e.target)) p.classList.add('hidden');
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { setDrawer(false); $('#ui-panel').classList.add('hidden'); } });
+    $('#sb-backdrop').onclick = () => setDrawer(false);
+    $$('#sidebar .nav-btn').forEach(b => b.addEventListener('click', () => setDrawer(false)));
+    mqMobile.addEventListener('change', applyUI);
+    // زر القائمة: درج منزلق على الجوال/الوضع المخفي، وإلا تبديل بين ظاهرة وأيقونات
+    $('#btn-menu').onclick = () => {
+      if (isDrawer()) setDrawer(!document.documentElement.classList.contains('sb-open'));
+      else setUI('mode', ui.mode === 'mini' ? 'full' : 'mini');
+    };
+    applyUI();
     $('#btn-new-invoice').onclick = $('#btn-new-invoice-2').onclick = () => {
       cancelEdit();
       go('pos');
@@ -2813,7 +2952,10 @@
               if (data.notes) $('#inv-notes').value = data.notes;
               if (data.status) $('#inv-status').value = data.status;
               if (data.paidAmount !== undefined) $('#paid-amount').value = data.paidAmount;
-              data.items.forEach(it => addItemRow(it));
+              data.items.forEach(it => {
+                const pr = state.products.find(x => x.id === it.productId);
+                addItemRow({ id: it.productId, qty: it.qty, price: it.price, tva: it.tva, remise: it.remise, name: pr ? pr.name : '' });
+              });
               calcTotals();
               localStorage.removeItem(DRAFT_KEY);
               posInitialized = true;
@@ -2854,7 +2996,7 @@
           ${p && !state.products.some(pr => pr.id === p.id) ? `<input type="hidden" class="item-name-custom" value="${p.name || ''}">` : ''}
         </td>
         <td class="py-2 px-1"><input type="number" min="1" value="${p?.qty||1}" class="item-qty w-[70px] h-9 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border text-xs"></td>
-        <td class="py-2 px-1"><input type="number" value="${p?.price||state.products[0]?.price||0}" class="item-price w-[110px] h-9 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border text-xs"></td>
+        <td class="py-2 px-1"><input type="number" step="0.01" value="${p?.price ?? 0}" class="item-price w-[110px] h-9 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border text-xs"></td>
         <td class="py-2 px-1"><input type="number" value="${p?.tva||state.company.tva}" class="item-tva w-[70px] h-9 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border text-xs"></td>
         <td class="py-2 px-1"><input type="number" value="${p?.remise||0}" class="item-rem w-[70px] h-9 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border text-xs"></td>
         <td class="py-2 px-1 font-bold item-total">0.00</td>
@@ -2863,8 +3005,32 @@
       $('#inv-items').appendChild(row);
       row.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => { calcTotals();
         autoSaveDraft(); }));
+      row.querySelector('.item-product').addEventListener('change', () => onProductChange(row));
       if (p && p.name) row.dataset.name = p.name;
       if (p) calcTotals();
+      autoSaveDraft();
+    }
+
+    // عند تغيير المنتج في السطر: يُحدَّث السعر والـTVA والاسم تلقائياً
+    function onProductChange(row) {
+      const prod = state.products.find(x => x.id === +row.querySelector('.item-product').value);
+      const priceEl = row.querySelector('.item-price');
+      const tvaEl = row.querySelector('.item-tva');
+      const qtyEl = row.querySelector('.item-qty');
+      if (prod) {
+        priceEl.value = prod.price;
+        tvaEl.value = prod.tva ?? state.company.tva;
+        row.dataset.name = prod.name;
+        priceEl.classList.remove('price-flash');
+        void priceEl.offsetWidth;
+        priceEl.classList.add('price-flash');
+        if (prod.stock <= 0) showToast('🚫 نفد المخزون من ' + prod.name, 'warning');
+        else if (+qtyEl.value > prod.stock) showToast('⚠️ المتاح من ' + prod.name + ' هو ' + prod.stock + ' فقط', 'warning');
+      } else {
+        priceEl.value = 0;
+        delete row.dataset.name;
+      }
+      calcTotals();
       autoSaveDraft();
     }
 
@@ -2919,6 +3085,9 @@
         tva += lineTVA;
         tr.querySelector('.item-total').textContent = (lineHT + lineTVA).toFixed(2);
         if (prod) tr.dataset.name = prod.name;
+        const pe = tr.querySelector('.item-price');
+        pe.classList.toggle('price-custom', !!prod && price !== prod.price);
+        pe.title = (prod && price !== prod.price) ? 'سعر مخصص (سعر القائمة: ' + prod.price + ')' : '';
       });
       const timbre = +state.company.timbre || 0;
       const ttc = ht + tva + timbre;
